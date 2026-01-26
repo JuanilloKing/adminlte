@@ -318,6 +318,13 @@ return [
             'label' => 4,
             'label_color' => 'success',
         ],
+        [
+            'text' => 'Productos',
+            'url' => 'producto',
+            'icon' => 'fas fa-fw fa-boxes',
+            'label' => 6,
+            'label_color' => 'warning',
+        ],
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
