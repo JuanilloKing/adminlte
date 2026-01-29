@@ -21,4 +21,15 @@ class Cliente extends Model
     ];
 
     public $timestamps = true;
+
+    // Relaciones
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    public function pedidos()
+    {
+        return $this->hasMany(Pedido::class);
+    }
 }

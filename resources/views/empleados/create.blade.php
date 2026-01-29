@@ -1,38 +1,146 @@
 @extends('layouts.app')
 
-@section('content')
-<div class="container">
-    <h2>Registrar Nuevo Empleado</h2>
-    <form action="{{ route('empleados.store') }}" method="POST">
-        @csrf
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label>Nombre</label>
-                <input type="text" name="nombre" class="form-control" required>
+@section('content_header_title', 'Crear Empleado')
+
+@section('content_body')
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="card border-0 shadow-lg mb-4" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 20px; padding: 30px;">
+                <div>
+                    <h1 class="text-white mb-2" style="font-size: 2rem; font-weight: 700;">
+                        <i class="fas fa-user-plus me-3"></i>Crear Nuevo Empleado
+                    </h1>
+                    <p class="text-light" style="opacity: 0.9;">Añade un nuevo miembro al equipo</p>
+                </div>
             </div>
-            <div class="col-md-6 mb-3">
-                <label>Apellidos</label>
-                <input type="text" name="apellidos" class="form-control" required>
-            </div>
-            <div class="col-md-6 mb-3">
-                <label>Email</label>
-                <input type="email" name="email" class="form-control" required>
-            </div>
-            <div class="col-md-6 mb-3">
-                <label>Cargo</label>
-                <input type="text" name="cargo" class="form-control" required>
-            </div>
-            <div class="col-md-6 mb-3">
-                <label>Salario</label>
-                <input type="number" step="0.01" name="salario" class="form-control">
-            </div>
-            <div class="col-md-6 mb-3">
-                <label>Fecha de Contratación</label>
-                <input type="date" name="fecha_contratacion" class="form-control" required>
+
+            <!-- Form Card -->
+            <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="card-body p-5">
+                    <form action="{{ route('empleados.store') }}" method="POST">
+                        @csrf
+
+                        <!-- Nombre -->
+                        <div class="mb-4">
+                            <label for="nombre" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-user me-2" style="color: #fa709a;"></i>Nombre
+                            </label>
+                            <input type="text" class="form-control @error('nombre') is-invalid @enderror" 
+                                   id="nombre" name="nombre" value="{{ old('nombre') }}" required
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('nombre')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Apellido -->
+                        <div class="mb-4">
+                            <label for="apellido" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-user me-2" style="color: #fa709a;"></i>Apellido
+                            </label>
+                            <input type="text" class="form-control @error('apellido') is-invalid @enderror" 
+                                   id="apellido" name="apellido" value="{{ old('apellido') }}" required
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('apellido')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-4">
+                            <label for="email" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-envelope me-2" style="color: #fa709a;"></i>Email
+                            </label>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" 
+                                   id="email" name="email" value="{{ old('email') }}" required
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('email')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="mb-4">
+                            <label for="telefono" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-phone me-2" style="color: #fa709a;"></i>Teléfono
+                            </label>
+                            <input type="text" class="form-control @error('telefono') is-invalid @enderror" 
+                                   id="telefono" name="telefono" value="{{ old('telefono') }}" required
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('telefono')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Puesto -->
+                        <div class="mb-4">
+                            <label for="puesto" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-briefcase me-2" style="color: #fa709a;"></i>Puesto
+                            </label>
+                            <input type="text" class="form-control @error('puesto') is-invalid @enderror" 
+                                   id="puesto" name="puesto" value="{{ old('puesto') }}" required
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('puesto')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Estado -->
+                        <div class="mb-4">
+                            <label for="estado" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-toggle-on me-2" style="color: #fa709a;"></i>Estado
+                            </label>
+                            <select class="form-control @error('estado') is-invalid @enderror" 
+                                    id="estado" name="estado" required
+                                    style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px 12px 15px; font-size: 1rem; transition: all 0.3s ease; appearance: none; background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3e%3cpolyline points=%226 9 12 15 18 9%22%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 1.5em 1.5em; padding-right: 2.5rem;">
+                                <option value="">Selecciona un estado</option>
+                                <option value="activo" {{ old('estado') === 'activo' ? 'selected' : '' }}>Activo</option>
+                                <option value="inactivo" {{ old('estado') === 'inactivo' ? 'selected' : '' }}>Inactivo</option>
+                            </select>
+                            @error('estado')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2 justify-content-center mt-5">
+                            <a href="{{ route('empleados.index') }}" class="btn btn-lg" style="background: #f0f0f0; color: #333; border-radius: 12px; padding: 12px 30px; font-weight: 600; transition: all 0.3s ease; text-decoration: none;">
+                                <i class="fas fa-arrow-left me-2"></i>Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-lg" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none; border-radius: 12px; padding: 12px 40px; font-weight: 600; transition: all 0.3s ease;">
+                                <i class="fas fa-check-circle me-2"></i>Crear Empleado
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-        <button type="submit" class="btn btn-success">Guardar Empleado</button>
-        <a href="{{ route('empleados.index') }}" class="btn btn-secondary">Cancelar</a>
-    </form>
+    </div>
 </div>
+
+<style>
+    input:focus, textarea:focus, select:focus {
+        border-color: #fa709a !important;
+        box-shadow: 0 0 0 0.2rem rgba(250, 112, 154, 0.25);
+        outline: none;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
 @endsection

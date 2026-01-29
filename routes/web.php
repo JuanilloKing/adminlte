@@ -5,6 +5,7 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\PedidoController;
+use App\Http\Controllers\TicketController;
 
 
 Auth::routes();
@@ -42,3 +43,11 @@ Route::get('/pedido/{pedido}', [PedidoController::class, 'show'])->name('pedidos
 Route::get('/pedido/{pedido}/edit', [PedidoController::class, 'edit'])->name('pedidos.edit');
 Route::put('/pedido/{pedido}', [PedidoController::class, 'update'])->name('pedidos.update');
 Route::delete('/pedido/{pedido}', [PedidoController::class, 'destroy'])->name('pedidos.destroy');
+
+Route::get('/ticket', [TicketController::class, 'index'])->name('tickets.index');
+Route::get('/ticket/create', [TicketController::class, 'create'])->name('tickets.create');
+Route::post('/ticket', [TicketController::class, 'store'])->name('tickets.store');
+Route::get('/ticket/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+Route::get('/ticket/{ticket}/edit', [TicketController::class, 'edit'])->name('tickets.edit');
+Route::put('/ticket/{ticket}', [TicketController::class, 'update'])->name('tickets.update');
+Route::delete('/ticket/{ticket}', [TicketController::class, 'destroy'])->name('tickets.destroy');
