@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\EmpleadoController;
+use App\Http\Controllers\PedidoController;
 
 
 Auth::routes();
@@ -33,3 +34,11 @@ Route::get('/empleado/{empleado}', [EmpleadoController::class, 'show'])->name('e
 Route::get('/empleado/{empleado}/edit', [EmpleadoController::class, 'edit'])->name('empleados.edit');
 Route::put('/empleado/{empleado}', [EmpleadoController::class, 'update'])->name('empleados.update');
 Route::delete('/empleado/{empleado}', [EmpleadoController::class, 'destroy'])->name('empleados.destroy');
+
+Route::get('/pedido', [PedidoController::class, 'index'])->name('pedidos.index');
+Route::get('/pedido/create', [PedidoController::class, 'create'])->name('pedidos.create');
+Route::post('/pedido', [PedidoController::class, 'store'])->name('pedidos.store');
+Route::get('/pedido/{pedido}', [PedidoController::class, 'show'])->name('pedidos.show');
+Route::get('/pedido/{pedido}/edit', [PedidoController::class, 'edit'])->name('pedidos.edit');
+Route::put('/pedido/{pedido}', [PedidoController::class, 'update'])->name('pedidos.update');
+Route::delete('/pedido/{pedido}', [PedidoController::class, 'destroy'])->name('pedidos.destroy');

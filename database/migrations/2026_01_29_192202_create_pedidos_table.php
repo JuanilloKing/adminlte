@@ -15,12 +15,12 @@ public function up(): void
         $table->id();
         // Relación con clientes (Asegúrate de que la tabla 'clientes' exista)
         $table->foreignId('cliente_id')->constrained('clientes')->onDelete('cascade');
-        
         $table->string('numero_pedido')->unique();
         $table->date('fecha');
         $table->decimal('total', 10, 2);
         $table->enum('estado', ['Pendiente', 'Pagado', 'Cancelado'])->default('Pendiente');
         $table->text('notas')->nullable();
+        $table->softDeletes();
         $table->timestamps();
     });
 }

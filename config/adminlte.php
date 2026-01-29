@@ -328,6 +328,11 @@ return [
             'url' => 'empleado',
             'icon' => 'fas fa-fw fa-user-tie',
         ],
+        [
+            'text' => 'Pedidos',
+            'url' => 'pedido',
+            'icon' => 'fas fa-fw fa-shopping-cart',
+        ],
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
