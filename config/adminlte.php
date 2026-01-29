@@ -314,16 +314,19 @@ return [
         [
             'text' => 'Clientes',
             'url' => 'clientes',
-            'icon' => 'far fa-fw fa-users',
-            'label' => 4,
+            'icon' => 'fas fa-fw fa-users',
             'label_color' => 'success',
         ],
         [
             'text' => 'Productos',
             'url' => 'producto',
             'icon' => 'fas fa-fw fa-boxes',
-            'label' => 6,
             'label_color' => 'warning',
+        ],
+        [
+            'text' => 'Empleados',
+            'url' => 'empleado',
+            'icon' => 'fas fa-fw fa-user-tie',
         ],
         ['header' => 'account_settings'],
         [

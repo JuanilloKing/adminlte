@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\EmpleadoController;
 
 
 Auth::routes();
@@ -24,3 +25,11 @@ Route::get('/producto/{producto}', [ProductoController::class, 'show'])->name('p
 Route::get('/producto/{producto}/edit', [ProductoController::class, 'edit'])->name('productos.edit');
 Route::put('/producto/{producto}', [ProductoController::class, 'update'])->name('productos.update');
 Route::delete('/producto/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
+
+Route::get('/empleado', [EmpleadoController::class, 'index'])->name('empleados.index');
+Route::get('/empleado/create', [EmpleadoController::class, 'create'])->name('empleados.create');
+Route::post('/empleado', [EmpleadoController::class, 'store'])->name('empleados.store');
+Route::get('/empleado/{empleado}', [EmpleadoController::class, 'show'])->name('empleados.show');
+Route::get('/empleado/{empleado}/edit', [EmpleadoController::class, 'edit'])->name('empleados.edit');
+Route::put('/empleado/{empleado}', [EmpleadoController::class, 'update'])->name('empleados.update');
+Route::delete('/empleado/{empleado}', [EmpleadoController::class, 'destroy'])->name('empleados.destroy');
