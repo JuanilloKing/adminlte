@@ -39,21 +39,6 @@
                     <form action="{{ route('tickets.store') }}" method="POST">
                         @csrf
 
-                        <!-- Número de Factura -->
-                        <div class="mb-4">
-                            <label for="numero_factura" class="form-label" style="font-weight: 600; color: #333; font-size: 0.95rem;">
-                                <i class="fas fa-hashtag me-2" style="color: #667eea;"></i>Número de Factura
-                            </label>
-                            <input type="text" class="form-control @error('numero_factura') is-invalid @enderror" 
-                                   id="numero_factura" name="numero_factura" 
-                                   value="{{ old('numero_factura') }}" required
-                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px; transition: all 0.3s ease;"
-                                   placeholder="FACT-001">
-                            @error('numero_factura')
-                                <div class="invalid-feedback d-block" style="color: #e74c3c;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
                         <!-- Cliente -->
                         <div class="mb-4">
                             <label for="cliente_id" class="form-label" style="font-weight: 600; color: #333; font-size: 0.95rem;">

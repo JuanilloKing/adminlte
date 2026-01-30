@@ -24,6 +24,7 @@ public function store(Request $request)
         'nombre' => 'required|string|max:255',
         'email' => 'required|email|unique:clientes',
         'telefono' => 'required|string',
+        'direccion' => 'nullable|string',
     ]);
 
     Cliente::create($validated);
@@ -46,6 +47,7 @@ public function update(Request $request, Cliente $cliente)
         'nombre' => 'required|string|max:255',
         'email' => 'required|email|unique:clientes,email,' . $cliente->id,
         'telefono' => 'required|string',
+        'direccion' => 'nullable|string',
     ]);
 
     $cliente->update($validated);

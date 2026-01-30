@@ -25,12 +25,24 @@
                             <label for="cliente_id" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px;">
                                 <i class="fas fa-user me-2" style="color: #4facfe;"></i>Cliente
                             </label>
-                            <select class="form-control @error('cliente_id') is-invalid @enderror" id="cliente_id" name="cliente_id" required
-                                    style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; transition: all 0.3s ease;">
+                            
+                            <select class="form-control @error('cliente_id') is-invalid @enderror" 
+                                    id="cliente_id" 
+                                    name="cliente_id" 
+                                    required
+                                    style="border-radius: 10px; border: 2px solid #e0e0e0; height: auto !important; padding: 8px 12px; font-size: 1rem; transition: all 0.3s ease;">
                                 @foreach($clientes as $cliente)
-                                    <option value="{{ $cliente->id }}" {{ $pedido->cliente_id == $cliente->id ? 'selected' : '' }}>{{ $cliente->nombre }}</option>
+                                    <option value="{{ $cliente->id }}" {{ $pedido->cliente_id == $cliente->id ? 'selected' : '' }}>
+                                        {{ $cliente->nombre }}
+                                    </option>
                                 @endforeach
                             </select>
+
+                            @error('cliente_id')
+                                <div class="invalid-feedback" style="display: block;">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
 
                         <div class="mb-4">
@@ -53,12 +65,22 @@
                             <label for="estado" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px;">
                                 <i class="fas fa-flag me-2" style="color: #4facfe;"></i>Estado
                             </label>
-                            <select class="form-control @error('estado') is-invalid @enderror" id="estado" name="estado" required
-                                    style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; transition: all 0.3s ease;">
+                            
+                            <select class="form-control @error('estado') is-invalid @enderror" 
+                                    id="estado" 
+                                    name="estado" 
+                                    required
+                                    style="border-radius: 10px; border: 2px solid #e0e0e0; height: auto !important; padding: 10px 15px; font-size: 1rem; transition: all 0.3s ease; line-height: 1.5;">
                                 <option value="Pendiente" {{ $pedido->estado === 'Pendiente' ? 'selected' : '' }}>Pendiente</option>
-                                <option value="Procesando" {{ $pedido->estado === 'Procesando' ? 'selected' : '' }}>Procesando</option>
-                                <option value="Completado" {{ $pedido->estado === 'Completado' ? 'selected' : '' }}>Completado</option>
+                                <option value="Pagado" {{ $pedido->estado === 'Pagado' ? 'selected' : '' }}>Pagado</option>
+                                <option value="Cancelado" {{ $pedido->estado === 'Cancelado' ? 'selected' : '' }}>Cancelado</option>
                             </select>
+
+                            @error('estado')
+                                <div class="invalid-feedback" style="display: block;">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
 
                         <div class="d-flex gap-2 justify-content-center mt-5">

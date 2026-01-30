@@ -23,12 +23,16 @@ class TicketController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'numero_factura' => 'required|string|unique:tickets',
             'cliente_id' => 'required|exists:clientes,id',
             'fecha' => 'required|date',
             'total' => 'required|numeric|min:0',
             'estado' => 'required|in:Pagada,Pendiente,Cancelada',
         ]);
+
+        // Generar número de factura automáticamente
+        $lastTicket = Ticket::latest('id')->first();
+        $nextNumber = ($lastTicket ? $lastTicket->id : 0) + 1;
+        $validated['numero_factura'] = 'FACT-' . str_pad($nextNumber, 5, '0', STR_PAD_LEFT);
 
         Ticket::create($validated);
         return redirect()->route('tickets.index')->with('success', 'Ticket creado exitosamente');
@@ -49,7 +53,6 @@ class TicketController extends Controller
     public function update(Request $request, Ticket $ticket)
     {
         $validated = $request->validate([
-            'numero_factura' => 'required|string|unique:tickets,numero_factura,' . $ticket->id,
             'cliente_id' => 'required|exists:clientes,id',
             'fecha' => 'required|date',
             'total' => 'required|numeric|min:0',

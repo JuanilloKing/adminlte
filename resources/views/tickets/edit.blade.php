@@ -45,13 +45,10 @@
                             <label for="numero_factura" class="form-label" style="font-weight: 600; color: #333; font-size: 0.95rem;">
                                 <i class="fas fa-hashtag me-2" style="color: #667eea;"></i>Número de Factura
                             </label>
-                            <input type="text" class="form-control @error('numero_factura') is-invalid @enderror" 
-                                   id="numero_factura" name="numero_factura" 
-                                   value="{{ old('numero_factura', $ticket->numero_factura) }}" required
-                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px; transition: all 0.3s ease;">
-                            @error('numero_factura')
-                                <div class="invalid-feedback d-block" style="color: #e74c3c;">{{ $message }}</div>
-                            @enderror
+                            <div class="form-control" style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px; background-color: #f5f5f5; color: #333; font-weight: 600;">
+                                {{ $ticket->numero_factura }}
+                            </div>
+                            <small style="color: #666; margin-top: 5px; display: block;">Este número se genera automáticamente y no puede ser modificado</small>
                         </div>
 
                         <!-- Cliente -->
