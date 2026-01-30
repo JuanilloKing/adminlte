@@ -51,6 +51,8 @@ class EmpleadoController extends Controller
         {
          $validated = $request->validate([
             'nombre'             => 'required|string|max:255',
+            'apellidos'          => 'required|string|max:255',
+            'email'              => 'required|email|unique:empleados,email,' . $empleado->id,
             'cargo'              => 'required|string|max:255',
             'salario'            => 'nullable|numeric|min:0',
             'fecha_contratacion' => 'required|date',

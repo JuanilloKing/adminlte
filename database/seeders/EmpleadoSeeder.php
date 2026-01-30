@@ -12,6 +12,6 @@ class EmpleadoSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        \App\Models\Empleado::factory(3)->create();
     }
 }

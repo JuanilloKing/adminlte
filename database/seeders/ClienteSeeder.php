@@ -12,6 +12,6 @@ class ClienteSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        \App\Models\Cliente::factory(4)->create();
     }
 }

@@ -39,13 +39,13 @@
 
                         <!-- Apellido -->
                         <div class="mb-4">
-                            <label for="apellido" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
-                                <i class="fas fa-user me-2" style="color: #fa709a;"></i>Apellido
+                            <label for="apellidos" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-user me-2" style="color: #fa709a;"></i>Apellidos
                             </label>
-                            <input type="text" class="form-control @error('apellido') is-invalid @enderror" 
-                                   id="apellido" name="apellido" value="{{ old('apellido') }}" required
+                            <input type="text" class="form-control @error('apellidos') is-invalid @enderror" 
+                                   id="apellidos" name="apellidos" value="{{ old('apellidos') }}" required
                                    style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
-                            @error('apellido')
+                            @error('apellidos')
                                 <div class="invalid-feedback" style="display: block;">
                                     <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
                                 </div>
@@ -84,13 +84,43 @@
 
                         <!-- Puesto -->
                         <div class="mb-4">
-                            <label for="puesto" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
-                                <i class="fas fa-briefcase me-2" style="color: #fa709a;"></i>Puesto
+                            <label for="cargo" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-briefcase me-2" style="color: #fa709a;"></i>Cargo
                             </label>
-                            <input type="text" class="form-control @error('puesto') is-invalid @enderror" 
-                                   id="puesto" name="puesto" value="{{ old('puesto') }}" required
+                            <input type="text" class="form-control @error('cargo') is-invalid @enderror" 
+                                   id="cargo" name="cargo" value="{{ old('cargo') }}" required
                                    style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
-                            @error('puesto')
+                            @error('cargo')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Salario -->
+                        <div class="mb-4">
+                            <label for="salario" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-money-bill-wave me-2" style="color: #fa709a;"></i>Salario
+                            </label>
+                            <input type="number" step="0.01" class="form-control @error('salario') is-invalid @enderror" 
+                                   id="salario" name="salario" value="{{ old('salario') }}"
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('salario')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <!-- Fecha de Contratación -->
+                        <div class="mb-4">
+                            <label for="fecha_contratacion" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-calendar me-2" style="color: #fa709a;"></i>Fecha de Contratación
+                            </label>
+                            <input type="date" class="form-control @error('fecha_contratacion') is-invalid @enderror" 
+                                   id="fecha_contratacion" name="fecha_contratacion" value="{{ old('fecha_contratacion') }}" required
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('fecha_contratacion')
                                 <div class="invalid-feedback" style="display: block;">
                                     <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
                                 </div>
@@ -99,17 +129,17 @@
 
                         <!-- Estado -->
                         <div class="mb-4">
-                            <label for="estado" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                            <label for="activo" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
                                 <i class="fas fa-toggle-on me-2" style="color: #fa709a;"></i>Estado
                             </label>
-                            <select class="form-control @error('estado') is-invalid @enderror" 
-                                    id="estado" name="estado" required
+                            <select class="form-control @error('activo') is-invalid @enderror" 
+                                    id="activo" name="activo" required
                                     style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px 12px 15px; font-size: 1rem; transition: all 0.3s ease; appearance: none; background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3e%3cpolyline points=%226 9 12 15 18 9%22%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 1.5em 1.5em; padding-right: 2.5rem;">
                                 <option value="">Selecciona un estado</option>
-                                <option value="activo" {{ old('estado') === 'activo' ? 'selected' : '' }}>Activo</option>
-                                <option value="inactivo" {{ old('estado') === 'inactivo' ? 'selected' : '' }}>Inactivo</option>
+                                <option value="1" {{ old('activo') === '1' ? 'selected' : '' }}>Activo</option>
+                                <option value="0" {{ old('activo') === '0' ? 'selected' : '' }}>Inactivo</option>
                             </select>
-                            @error('estado')
+                            @error('activo')
                                 <div class="invalid-feedback" style="display: block;">
                                     <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
                                 </div>

@@ -11,7 +11,7 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h1 class="text-white mb-2" style="font-size: 2rem; font-weight: 700;">
-                            <i class="fas fa-user me-3"></i>{{ $empleado->nombre }} {{ $empleado->apellido }}
+                            <i class="fas fa-user me-3"></i>{{ $empleado->nombre }} {{ $empleado->apellidos }}
                         </h1>
                         <p class="text-light" style="opacity: 0.9;">ID: #{{ $empleado->id }}</p>
                     </div>
@@ -40,17 +40,32 @@
                     <div class="row">
                         <div class="col-md-6 mb-4">
                             <h6 style="font-weight: 600; color: #333; margin-bottom: 10px;">
-                                <i class="fas fa-briefcase me-2" style="color: #fa709a;"></i>Puesto
+                                <i class="fas fa-briefcase me-2" style="color: #fa709a;"></i>Cargo
                             </h6>
-                            <p style="color: #666; font-size: 1rem;">{{ $empleado->puesto }}</p>
+                            <p style="color: #666; font-size: 1rem;">{{ $empleado->cargo }}</p>
                         </div>
                         <div class="col-md-6 mb-4">
                             <h6 style="font-weight: 600; color: #333; margin-bottom: 10px;">
                                 <i class="fas fa-toggle-on me-2" style="color: #fa709a;"></i>Estado
                             </h6>
-                            <span class="badge" style="background: linear-gradient(135deg, {{ $empleado->estado === 'activo' ? '#84fab0 0%, #8fd3f4' : '#ff6b6b 0%, #ee5a6f' }} 100%); color: white; padding: 8px 12px; border-radius: 20px;">
-                                {{ ucfirst($empleado->estado) }}
+                            <span class="badge" style="background: linear-gradient(135deg, {{ $empleado->activo == 1 ? '#84fab0 0%, #8fd3f4' : '#ff6b6b 0%, #ee5a6f' }} 100%); color: white; padding: 8px 12px; border-radius: 20px;">
+                                {{ $empleado->activo == 1 ? 'Activo' : 'Inactivo' }}
                             </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <h6 style="font-weight: 600; color: #333; margin-bottom: 10px;">
+                                <i class="fas fa-money-bill-wave me-2" style="color: #fa709a;"></i>Salario
+                            </h6>
+                            <p style="color: #666; font-size: 1rem;">${{ number_format($empleado->salario, 2) }}</p>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <h6 style="font-weight: 600; color: #333; margin-bottom: 10px;">
+                                <i class="fas fa-calendar me-2" style="color: #fa709a;"></i>Fecha de Contratación
+                            </h6>
+                            <p style="color: #666; font-size: 1rem;">{{ \Carbon\Carbon::parse($empleado->fecha_contratacion)->format('d/m/Y') }}</p>
                         </div>
                     </div>
 

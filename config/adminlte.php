@@ -333,6 +333,11 @@ return [
             'url' => 'pedido',
             'icon' => 'fas fa-fw fa-shopping-cart',
         ],
+        [
+            'text' => 'Tickets',
+            'url' => 'ticket',
+            'icon' => 'fas fa-fw fa-ticket-alt',
+        ],
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
