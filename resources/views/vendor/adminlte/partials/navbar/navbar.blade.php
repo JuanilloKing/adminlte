@@ -2,7 +2,8 @@
 
 <nav class="main-header navbar
     {{ config('adminlte.classes_topnav_nav', 'navbar-expand') }}
-    {{ config('adminlte.classes_topnav', 'navbar-white navbar-light') }}">
+    {{ config('adminlte.classes_topnav', 'navbar-white navbar-light') }}"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
 
     {{-- Navbar left links --}}
     <ul class="navbar-nav">
@@ -40,3 +41,24 @@
     </ul>
 
 </nav>
+
+<style>
+    .main-header.navbar {
+        color: white;
+    }
+
+    .main-header.navbar .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8) !important;
+        transition: all 0.3s ease;
+    }
+
+    .main-header.navbar .navbar-nav .nav-link:hover {
+        color: white !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-header.navbar .navbar-brand {
+        color: white !important;
+        font-weight: 700;
+    }
+</style>

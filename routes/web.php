@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\ProfileController;
 
 
 Auth::routes();
@@ -51,3 +52,8 @@ Route::get('/ticket/{ticket}', [TicketController::class, 'show'])->name('tickets
 Route::get('/ticket/{ticket}/edit', [TicketController::class, 'edit'])->name('tickets.edit');
 Route::put('/ticket/{ticket}', [TicketController::class, 'update'])->name('tickets.update');
 Route::delete('/ticket/{ticket}', [TicketController::class, 'destroy'])->name('tickets.destroy');
+
+// Profile Routes
+Route::get('/admin/settings', [ProfileController::class, 'settings'])->name('profile.settings');
+Route::put('/admin/settings/profile', [ProfileController::class, 'updateProfile'])->name('profile.update');
+Route::put('/admin/settings/password', [ProfileController::class, 'updatePassword'])->name('password.update');
