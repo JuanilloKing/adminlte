@@ -78,11 +78,11 @@ Control de versiones: GitHub
 
 ---
 
-## 🌿 Rama entrega-2
+## Rama entrega-2
 Cambios principales realizados en esta entrega:
-- Uso de plugins externos (DataTables): se integro DataTables por CDN y se aplico a los listados principales para busqueda, ordenacion y mejor visualizacion.
+- Uso de plugins externos (DataTables): se integro DataTables por CDN y se aplico a los listados principales para busqueda, ordenacion y mejor visualizacion, junto con arreglos de pequeños fallos visuales por incopatibilidad de estilos.
 
-- Uso de paginacion al mostrar datos en los index: los listados ahora tienen paginacion automatica y selector de cantidad de registros desde DataTables.
+- Uso de paginacion al mostrar datos en los index: los listados ahora tienen paginacion automatica y selector de cantidad de registros desde DataTables (5, 10, 15, todas)
 
 - Subida de imagenes (foto del cliente): se agrego campo de imagen en crear/editar cliente, se almacena en storage y se muestra en el index.
 
