@@ -81,15 +81,17 @@
                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 10px; font-weight: 600; padding: 12px;">
                             <i class="fas fa-edit me-2"></i>Editar
                         </a>
-                        <form action="{{ route('clientes.destroy', $cliente->id) }}" method="POST" class="flex-grow-1" 
-                              onsubmit="return confirm('¿Estás seguro?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-lg w-100" 
-                                    style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border: none; border-radius: 10px; font-weight: 600; padding: 12px;">
-                                <i class="fas fa-trash me-2"></i>Eliminar
-                            </button>
-                        </form>
+                        @if(auth()->check() && auth()->user()->isAdmin())
+                            <form action="{{ route('clientes.destroy', $cliente->id) }}" method="POST" class="flex-grow-1" 
+                                  onsubmit="return confirm('¿Estás seguro?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-lg w-100" 
+                                        style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border: none; border-radius: 10px; font-weight: 600; padding: 12px;">
+                                    <i class="fas fa-trash me-2"></i>Eliminar
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </div>
             </div>

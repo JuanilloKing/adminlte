@@ -63,6 +63,7 @@ class PedidoController extends Controller
 
     public function destroy(Pedido $pedido)
     {
+        abort_unless(auth()->check() && auth()->user()->isAdmin(), 403);
         $pedido->delete();
         return redirect()->route('pedidos.index')
             ->with('success', 'Pedido eliminado.');

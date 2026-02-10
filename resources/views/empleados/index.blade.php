@@ -15,9 +15,11 @@
                         </h1>
                         <p class="text-light" style="opacity: 0.9;">Administra tu equipo de trabajo y recursos humanos</p>
                     </div>
-                    <a href="{{ route('empleados.create') }}" class="btn btn-light btn-lg" style="border-radius: 15px; padding: 12px 30px; font-weight: 600;">
-                        <i class="fas fa-plus me-2"></i>Nuevo Empleado
-                    </a>
+                    @if(auth()->check() && auth()->user()->isAdmin())
+                        <a href="{{ route('empleados.create') }}" class="btn btn-light btn-lg" style="border-radius: 15px; padding: 12px 30px; font-weight: 600;">
+                            <i class="fas fa-plus me-2"></i>Nuevo Empleado
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -45,7 +47,9 @@
                                     <th class="py-3 px-4" style="border: none;"><i class="fas fa-envelope me-2"></i>Email</th>
                                     <th class="py-3 px-4" style="border: none;"><i class="fas fa-phone me-2"></i>Teléfono</th>
                                     <th class="py-3 px-4" style="border: none;"><i class="fas fa-toggle-on me-2"></i>Estado</th>
-                                    <th class="py-3 px-4" style="border: none; text-align: center;">Acciones</th>
+                                    @if(auth()->check() && auth()->user()->isAdmin())
+                                        <th class="py-3 px-4" style="border: none; text-align: center;">Acciones</th>
+                                    @endif
                                 </tr>
                             </thead>
                             <tbody>
@@ -79,23 +83,25 @@
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="py-4 px-4">
-                                        <div style="display: flex; gap: 8px; justify-content: center;">
-                                            <a href="{{ route('empleados.show', $empleado->id) }}" class="btn btn-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
-                                                <i class="fas fa-eye"></i>
-                                            </a>
-                                            <a href="{{ route('empleados.edit', $empleado->id) }}" class="btn btn-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
-                                                <i class="fas fa-edit"></i>
-                                            </a>
-                                            <form action="{{ route('empleados.destroy', $empleado->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-sm" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </td>
+                                    @if(auth()->check() && auth()->user()->isAdmin())
+                                        <td class="py-4 px-4">
+                                            <div style="display: flex; gap: 8px; justify-content: center;">
+                                                <a href="{{ route('empleados.show', $empleado->id) }}" class="btn btn-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="{{ route('empleados.edit', $empleado->id) }}" class="btn btn-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <form action="{{ route('empleados.destroy', $empleado->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    @endif
                                 </tr>
                                 @empty
                                 <tr>

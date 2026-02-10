@@ -89,13 +89,15 @@
                                             <a href="{{ route('productos.edit', $producto->id) }}" class="btn btn-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                            <form action="{{ route('productos.destroy', $producto->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-sm" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
-                                            </form>
+                                            @if(auth()->check() && auth()->user()->isAdmin())
+                                                <form action="{{ route('productos.destroy', $producto->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border: none; border-radius: 10px; padding: 6px 12px;">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>

@@ -65,6 +65,7 @@ class TicketController extends Controller
 
     public function destroy(Ticket $ticket)
     {
+        abort_unless(auth()->check() && auth()->user()->isAdmin(), 403);
         $ticket->delete();
         return redirect()->route('tickets.index')
             ->with('success', 'Ticket eliminado correctamente');

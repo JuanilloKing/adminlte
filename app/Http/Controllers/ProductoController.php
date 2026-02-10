@@ -68,6 +68,7 @@ class ProductoController extends Controller
 
     public function destroyPdf(Producto $producto)
     {
+        abort_unless(auth()->check() && auth()->user()->isAdmin(), 403);
         if ($producto->ficha_pdf) {
             Storage::disk('public')->delete($producto->ficha_pdf);
             $producto->update(['ficha_pdf' => null]);
@@ -78,6 +79,7 @@ class ProductoController extends Controller
 
     public function destroy(Producto $producto)
     {
+        abort_unless(auth()->check() && auth()->user()->isAdmin(), 403);
         if ($producto->ficha_pdf) {
             Storage::disk('public')->delete($producto->ficha_pdf);
         }

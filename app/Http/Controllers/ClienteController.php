@@ -70,6 +70,7 @@ public function update(Request $request, Cliente $cliente)
 
 public function destroy(Cliente $cliente)
 {
+    abort_unless(auth()->check() && auth()->user()->isAdmin(), 403);
     $cliente->delete();
     return redirect()->route('clientes.index')
         ->with('success', 'Cliente enviado a la papelera correctamente.');

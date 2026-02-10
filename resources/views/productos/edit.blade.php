@@ -103,14 +103,16 @@
                                        style="background: #f0f0f0; color: #333; border-radius: 10px; padding: 8px 14px; text-decoration: none;">
                                         <i class="fas fa-file-pdf me-2"></i>Ver PDF actual
                                     </a>
-                                    <form action="{{ route('productos.pdf.destroy', $producto->id) }}" method="POST" style="display: inline-block; margin-left: 8px;" onsubmit="return confirm('¿Eliminar el PDF?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm"
-                                                style="background: #ff6b6b; color: #fff; border-radius: 10px; padding: 8px 14px; border: none;">
-                                            <i class="fas fa-trash me-2"></i>Eliminar PDF
-                                        </button>
-                                    </form>
+                                    @if(auth()->check() && auth()->user()->isAdmin())
+                                        <form action="{{ route('productos.pdf.destroy', $producto->id) }}" method="POST" style="display: inline-block; margin-left: 8px;" onsubmit="return confirm('¿Eliminar el PDF?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm"
+                                                    style="background: #ff6b6b; color: #fff; border-radius: 10px; padding: 8px 14px; border: none;">
+                                                <i class="fas fa-trash me-2"></i>Eliminar PDF
+                                            </button>
+                                        </form>
+                                    @endif
                                 </div>
                             @endif
                         </div>

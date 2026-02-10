@@ -7,6 +7,16 @@ use Illuminate\Http\Request;
 
 class EmpleadoController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            if (!auth()->check() || !auth()->user()->isAdmin()) {
+                abort(403);
+            }
+            return $next($request);
+        })->except(['index']);
+    }
+
     public function index()
         {
         $empleados = Empleado::all();
