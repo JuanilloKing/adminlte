@@ -37,7 +37,7 @@
             <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
                 <div class="card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover mb-0" style="font-size: 0.95rem;">
+                        <table class="table table-hover mb-0 datatable" style="font-size: 0.95rem;">
                             <thead>
                                 <tr style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
                                     <th class="py-3 px-4" style="border: none;"><i class="fas fa-user me-2"></i>Nombre</th>
