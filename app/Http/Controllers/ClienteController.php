@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ClienteController extends Controller
 {
@@ -25,7 +26,12 @@ public function store(Request $request)
         'email' => 'required|email|unique:clientes',
         'telefono' => 'required|string',
         'direccion' => 'nullable|string',
+        'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
+
+    if ($request->hasFile('foto')) {
+        $validated['foto'] = $request->file('foto')->store('clientes', 'public');
+    }
 
     Cliente::create($validated);
     return redirect()->route('clientes.index')->with('success', 'Cliente creado');
@@ -48,7 +54,15 @@ public function update(Request $request, Cliente $cliente)
         'email' => 'required|email|unique:clientes,email,' . $cliente->id,
         'telefono' => 'required|string',
         'direccion' => 'nullable|string',
+        'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
+
+    if ($request->hasFile('foto')) {
+        if ($cliente->foto) {
+            Storage::disk('public')->delete($cliente->foto);
+        }
+        $validated['foto'] = $request->file('foto')->store('clientes', 'public');
+    }
 
     $cliente->update($validated);
     return redirect()->route('clientes.index')->with('success', 'Cliente actualizado');

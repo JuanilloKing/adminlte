@@ -17,7 +17,8 @@ class Cliente extends Model
         'apellidos',
         'email',
         'telefono',
-        'direccion'
+        'direccion',
+        'foto'
     ];
 
     public $timestamps = true;

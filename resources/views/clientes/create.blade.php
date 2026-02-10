@@ -35,7 +35,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('clientes.store') }}" method="POST">
+                    <form action="{{ route('clientes.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="mb-4">
@@ -90,6 +90,18 @@
                             @enderror
                         </div>
 
+                        <div class="mb-4">
+                            <label for="foto" class="form-label" style="font-weight: 600; color: #333; font-size: 0.95rem;">
+                                <i class="fas fa-camera me-2" style="color: #667eea;"></i>Foto del cliente
+                            </label>
+                            <input type="file" class="form-control file-input @error('foto') is-invalid @enderror"
+                                   id="foto" name="foto" accept="image/*"
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px; transition: all 0.3s ease;">
+                            @error('foto')
+                                <div class="invalid-feedback d-block" style="color: #e74c3c;">{{ $message }}</div>
+                            @enderror
+                        </div>
+
                         <div class="d-flex gap-3 mt-5">
                             <button type="submit" class="btn btn-lg flex-grow-1" 
                                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; font-weight: 600; padding: 12px;">
@@ -117,6 +129,16 @@
     .form-control:hover,
     .form-select:hover {
         border-color: #667eea !important;
+    }
+
+    .file-input {
+        padding: 6px 12px;
+        height: auto;
+        line-height: 1.4;
+    }
+
+    .file-input::-webkit-file-upload-button {
+        margin-right: 10px;
     }
 </style>
 @endsection

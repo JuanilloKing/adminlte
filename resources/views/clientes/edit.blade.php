@@ -19,7 +19,7 @@
             <!-- Form Card -->
             <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
                 <div class="card-body p-5">
-                    <form action="{{ route('clientes.update', $cliente->id) }}" method="POST">
+                    <form action="{{ route('clientes.update', $cliente->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -83,6 +83,26 @@
                             @enderror
                         </div>
 
+                        <div class="mb-4">
+                            <label for="foto" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-camera me-2" style="color: #667eea;"></i>Foto del cliente
+                            </label>
+                            <input type="file" class="form-control file-input @error('foto') is-invalid @enderror"
+                                   id="foto" name="foto" accept="image/*"
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('foto')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                            @if($cliente->foto)
+                                <div class="mt-3">
+                                    <img src="{{ asset('storage/' . $cliente->foto) }}" alt="Foto actual"
+                                         style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #e0e0e0;">
+                                </div>
+                            @endif
+                        </div>
+
                         <!-- Buttons -->
                         <div class="d-flex gap-2 justify-content-center mt-5">
                             <a href="{{ route('clientes.index') }}" class="btn btn-lg" style="background: #f0f0f0; color: #333; border-radius: 12px; padding: 12px 30px; font-weight: 600; transition: all 0.3s ease; text-decoration: none;">
@@ -108,6 +128,16 @@
     .btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .file-input {
+        padding: 6px 12px;
+        height: auto;
+        line-height: 1.4;
+    }
+
+    .file-input::-webkit-file-upload-button {
+        margin-right: 10px;
     }
 </style>
 @endsection

@@ -56,9 +56,14 @@
                                     </td>
                                     <td class="py-4 px-4">
                                         <div style="display: flex; align-items: center; gap: 10px;">
-                                            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
-                                                {{ substr($cliente->nombre, 0, 1) }}
-                                            </div>
+                                            @if($cliente->foto)
+                                                <img src="{{ asset('storage/' . $cliente->foto) }}" alt="Foto de {{ $cliente->nombre }}"
+                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                            @else
+                                                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                                    {{ substr($cliente->nombre, 0, 1) }}
+                                                </div>
+                                            @endif
                                             <span style="font-weight: 500;">{{ $cliente->nombre }}</span>
                                         </div>
                                     </td>
