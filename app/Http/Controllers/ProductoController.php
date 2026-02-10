@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Producto;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductoController extends Controller
 {
@@ -27,7 +28,11 @@ class ProductoController extends Controller
             'descripcion' => 'required|string',
             'precio' => 'required|decimal:0,2',
             'stock' => 'required|integer',
+            'ficha_pdf' => 'nullable|mimes:pdf|max:5120',
         ]);
+        if ($request->hasFile('ficha_pdf')) {
+            $validated['ficha_pdf'] = $request->file('ficha_pdf')->store('productos/pdf', 'public');
+        }
         Producto::create($validated);
         return redirect()->route('productos.index')->with('success', 'Producto creado');
     }
@@ -49,13 +54,33 @@ class ProductoController extends Controller
             'descripcion' => 'required|string',
             'precio' => 'required|decimal:0,2',
             'stock' => 'required|integer',
+            'ficha_pdf' => 'nullable|mimes:pdf|max:5120',
         ]);
+        if ($request->hasFile('ficha_pdf')) {
+            if ($producto->ficha_pdf) {
+                Storage::disk('public')->delete($producto->ficha_pdf);
+            }
+            $validated['ficha_pdf'] = $request->file('ficha_pdf')->store('productos/pdf', 'public');
+        }
         $producto->update($validated);
         return redirect()->route('productos.index')->with('success', 'Producto actualizado');
     }
 
+    public function destroyPdf(Producto $producto)
+    {
+        if ($producto->ficha_pdf) {
+            Storage::disk('public')->delete($producto->ficha_pdf);
+            $producto->update(['ficha_pdf' => null]);
+        }
+
+        return redirect()->back()->with('success', 'PDF eliminado correctamente.');
+    }
+
     public function destroy(Producto $producto)
     {
+        if ($producto->ficha_pdf) {
+            Storage::disk('public')->delete($producto->ficha_pdf);
+        }
         $producto->delete();
         return redirect()->route('productos.index')
             ->with('success', 'Producto enviado a la papelera correctamente.');

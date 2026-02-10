@@ -53,6 +53,29 @@
                         </div>
                     </div>
 
+                    <!-- Ficha PDF -->
+                    <div class="mb-4">
+                        <h5 style="font-weight: 600; color: #333; margin-bottom: 15px;">
+                            <i class="fas fa-file-pdf me-2" style="color: #f5576c;"></i>Ficha del Producto
+                        </h5>
+                        @if($producto->ficha_pdf)
+                            <a href="{{ asset('storage/' . $producto->ficha_pdf) }}" target="_blank" class="btn btn-sm"
+                               style="background: #f0f0f0; color: #333; border-radius: 10px; padding: 8px 14px; text-decoration: none;">
+                                <i class="fas fa-download me-2"></i>Descargar PDF
+                            </a>
+                            <form action="{{ route('productos.pdf.destroy', $producto->id) }}" method="POST" style="display: inline-block; margin-left: 8px;" onsubmit="return confirm('¿Eliminar el PDF?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm"
+                                        style="background: #ff6b6b; color: #fff; border-radius: 10px; padding: 8px 14px; border: none;">
+                                    <i class="fas fa-trash me-2"></i>Eliminar PDF
+                                </button>
+                            </form>
+                        @else
+                            <p style="color: #999; margin-bottom: 0;">Sin PDF adjunto.</p>
+                        @endif
+                    </div>
+
                     <!-- Timestamps -->
                     <div class="row text-muted" style="border-top: 1px solid #e0e0e0; padding-top: 20px; margin-top: 20px;">
                         <div class="col-md-6">

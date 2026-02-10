@@ -27,6 +27,7 @@ Route::post('/producto', [ProductoController::class, 'store'])->name('productos.
 Route::get('/producto/{producto}', [ProductoController::class, 'show'])->name('productos.show');
 Route::get('/producto/{producto}/edit', [ProductoController::class, 'edit'])->name('productos.edit');
 Route::put('/producto/{producto}', [ProductoController::class, 'update'])->name('productos.update');
+Route::delete('/producto/{producto}/pdf', [ProductoController::class, 'destroyPdf'])->name('productos.pdf.destroy');
 Route::delete('/producto/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
 
 Route::get('/empleado', [EmpleadoController::class, 'index'])->name('empleados.index');

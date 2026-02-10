@@ -19,7 +19,7 @@
             <!-- Form Card -->
             <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
                 <div class="card-body p-5">
-                    <form action="{{ route('productos.store') }}" method="POST">
+                    <form action="{{ route('productos.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <!-- Nombre -->
@@ -84,6 +84,20 @@
                             </div>
                         </div>
 
+                        <div class="mb-4">
+                            <label for="ficha_pdf" class="form-label" style="font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1rem;">
+                                <i class="fas fa-file-pdf me-2" style="color: #f5576c;"></i>Ficha PDF (opcional)
+                            </label>
+                            <input type="file" class="form-control file-input @error('ficha_pdf') is-invalid @enderror"
+                                   id="ficha_pdf" name="ficha_pdf" accept="application/pdf"
+                                   style="border-radius: 10px; border: 2px solid #e0e0e0; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease;">
+                            @error('ficha_pdf')
+                                <div class="invalid-feedback" style="display: block;">
+                                    <i class="fas fa-exclamation-circle me-2"></i>{{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
                         <!-- Buttons -->
                         <div class="d-flex gap-2 justify-content-center mt-5">
                             <a href="{{ route('productos.index') }}" class="btn btn-lg" style="background: #f0f0f0; color: #333; border-radius: 12px; padding: 12px 30px; font-weight: 600; transition: all 0.3s ease; text-decoration: none;">
@@ -109,6 +123,16 @@
     .btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .file-input {
+        padding: 6px 12px;
+        height: auto;
+        line-height: 1.4;
+    }
+
+    .file-input::-webkit-file-upload-button {
+        margin-right: 10px;
     }
 </style>
 @endsection

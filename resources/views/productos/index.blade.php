@@ -45,6 +45,7 @@
                                     <th class="py-3 px-4" style="border: none;"><i class="fas fa-align-left me-2"></i>Descripción</th>
                                     <th class="py-3 px-4" style="border: none;"><i class="fas fa-dollar-sign me-2"></i>Precio</th>
                                     <th class="py-3 px-4" style="border: none;"><i class="fas fa-cubes me-2"></i>Stock</th>
+                                    <th class="py-3 px-4" style="border: none;">PDF</th>
                                     <th class="py-3 px-4" style="border: none; text-align: center;">Acciones</th>
                                 </tr>
                             </thead>
@@ -68,6 +69,16 @@
                                             <span class="badge" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); color: #fff; padding: 8px 12px; border-radius: 20px;">{{ $producto->stock }}</span>
                                         @else
                                             <span class="badge" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: #fff; padding: 8px 12px; border-radius: 20px;">Agotado</span>
+                                        @endif
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        @if($producto->ficha_pdf)
+                                            <a href="{{ asset('storage/' . $producto->ficha_pdf) }}" target="_blank" class="btn btn-sm"
+                                               style="background: #f0f0f0; color: #333; border-radius: 10px; padding: 6px 12px; text-decoration: none;">
+                                                <i class="fas fa-file-pdf"></i>
+                                            </a>
+                                        @else
+                                            <span style="color: #999;">-</span>
                                         @endif
                                     </td>
                                     <td class="py-4 px-4">
