@@ -75,3 +75,29 @@ Framework: Laravel 12
 Base de datos: MySQL (XAMPP)
 Frontend: Blade Templates + Bootstrap / AdminLTE
 Control de versiones: GitHub
+
+---
+
+## 🌿 Rama entrega-2
+Cambios principales realizados en esta entrega:
+- Uso de plugins externos (DataTables): se integro DataTables por CDN y se aplico a los listados principales para busqueda, ordenacion y mejor visualizacion.
+
+- Uso de paginacion al mostrar datos en los index: los listados ahora tienen paginacion automatica y selector de cantidad de registros desde DataTables.
+
+- Subida de imagenes (foto del cliente): se agrego campo de imagen en crear/editar cliente, se almacena en storage y se muestra en el index.
+
+- Subida y gestion de archivos (PDF del producto): se permite adjuntar un PDF en crear/editar producto, se muestra un enlace en index/detalle y se puede eliminar el PDF sin borrar el producto.
+
+- Creacion y uso de roles (Admin, Usuario): se incorporo un campo de rol en usuarios y un helper para identificar administradores.
+
+- Control de permisos en vistas: solo Admin puede borrar y eliminar PDF, los usuarios normales solo crean y editan; en empleados los no admin solo ven el index.
+
+
+### Asignar rol admin
+Para convertir el usuario admin@admin.com en administrador:
+~~~
+php artisan tinker
+~~~
+~~~
+\App\Models\User::where('email', 'admin@admin.com')->update(['role' => 'admin']);
+~~~
